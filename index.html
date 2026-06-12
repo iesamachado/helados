@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3L4D0S - Time Attack</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="game-header">
+        <div class="logo">H3L4D0S</div>
+        <div class="timer" id="timerDisplay">02:00</div>
+        <div class="score">Helados Servidos: <span id="scoreDisplay">0</span></div>
+    </header>
+
+    <main class="game-container">
+        <section class="order-zone">
+            <h2>Pedido Actual</h2>
+            <div id="currentOrderVisual" class="ice-cream-visual">
+                <!-- Visual representation of the order -->
+            </div>
+            <ul id="currentOrderList" class="order-list">
+                <!-- Text list of the order -->
+            </ul>
+        </section>
+
+        <section class="assembly-zone">
+            <h2>Línea de Ensamblaje</h2>
+            <div id="assemblyVisual" class="ice-cream-visual">
+                <!-- Assembled ice cream appears here -->
+            </div>
+            <div id="statusMessage" class="status-message"></div>
+        </section>
+
+        <section class="programming-zone">
+            <div class="sequence-area">
+                <h3>Secuencia de Comandos</h3>
+                <div id="sequenceList" class="sequence-list"></div>
+                <div class="sequence-controls">
+                    <button id="btnDelete" class="btn btn-danger">Borrar Último</button>
+                    <button id="btnExecute" class="btn btn-success">Ejecutar Programa</button>
+                </div>
+            </div>
+
+            <div class="commands-panel">
+                <h3>Comandos</h3>
+                <div class="commands-grid">
+                    <div class="command-group">
+                        <h4>Bases</h4>
+                        <button class="cmd-btn base" data-cmd="PONER_CONO">PONER CONO 🍦</button>
+                        <button class="cmd-btn base" data-cmd="PONER_TARRINA">PONER TARRINA 🥣</button>
+                    </div>
+                    <div class="command-group">
+                        <h4>Sabores</h4>
+                        <button class="cmd-btn flavor flavor-fresa" data-cmd="SERVIR_FRESA">SERVIR FRESA 🍓</button>
+                        <button class="cmd-btn flavor flavor-vainilla" data-cmd="SERVIR_VAINILLA">SERVIR VAINILLA 🌼</button>
+                        <button class="cmd-btn flavor flavor-chocolate" data-cmd="SERVIR_CHOCOLATE">SERVIR CHOCOLATE 🍫</button>
+                        <button class="cmd-btn flavor flavor-menta" data-cmd="SERVIR_MENTA">SERVIR MENTA 🌿</button>
+                    </div>
+                    <div class="command-group">
+                        <h4>Extras</h4>
+                        <button class="cmd-btn extra" data-cmd="AÑADIR_SIROPE">AÑADIR SIROPE 🍯</button>
+                        <button class="cmd-btn extra" data-cmd="AÑADIR_NATA">AÑADIR NATA ☁️</button>
+                    </div>
+                    <div class="command-group action-group">
+                        <button class="cmd-btn action" data-cmd="ENTREGAR_PEDIDO">ENTREGAR PEDIDO 🚀</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="startModal" class="modal active">
+        <div class="modal-content">
+            <h1>H3L4D0S</h1>
+            <h2>Modo Contrarreloj</h2>
+            <p>¡Bit y Bot necesitan tu ayuda! Programa la secuencia correcta para preparar tantos helados como puedas en 2 minutos.</p>
+            <button id="btnStart" class="btn btn-primary pulse">Empezar Partida</button>
+        </div>
+    </div>
+
+    <div id="endModal" class="modal">
+        <div class="modal-content">
+            <h1>¡Tiempo Agotado!</h1>
+            <p class="final-score">Has servido <span id="finalScoreDisplay">0</span> helados</p>
+            <button id="btnRestart" class="btn btn-primary pulse">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
