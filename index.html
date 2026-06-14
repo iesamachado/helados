@@ -1,93 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>H3L4D0S - Time Attack</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H3L4D0S - Centro de Control</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta property="og:title" content="H3L4D0S - Juego de Programación">
+  <meta property="og:description" content="¡Sirve helados a contrarreloj y aprende programación!">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="game-header">
-        <div class="logo">H3L4D0S</div>
-        <div class="timer" id="timerDisplay">02:00</div>
-        <div class="score">Helados Servidos: <span id="scoreDisplay">0</span></div>
+
+  <!-- ═══════════════════════════════════════ MAIN MENU SCREEN ═══ -->
+  <div id="screen-menu" class="screen" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-moon" style="font-family: 'Fredoka One', cursive;">H3L4D0S</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-sub">Panel de Control</span>
+      </div>
+      <div class="topbar-user">
+        <div class="user-profile" id="menu-profile">
+          <img id="menu-avatar" class="user-avatar" src="" alt="Avatar">
+          <span id="menu-name" class="user-name"></span>
+          <button id="btn-logout-menu" class="btn-logout" title="Cerrar sesión">Salir</button>
+        </div>
+      </div>
     </header>
-
-    <main class="game-container">
-        <section class="order-zone">
-            <h2>Pedido Actual</h2>
-            <div id="currentOrderVisual" class="ice-cream-visual">
-                <!-- Visual representation of the order -->
-            </div>
-            <ul id="currentOrderList" class="order-list">
-                <!-- Text list of the order -->
-            </ul>
-        </section>
-
-        <section class="assembly-zone">
-            <h2>Línea de Ensamblaje</h2>
-            <div id="assemblyVisual" class="ice-cream-visual">
-                <!-- Assembled ice cream appears here -->
-            </div>
-            <div id="statusMessage" class="status-message"></div>
-        </section>
-
-        <section class="programming-zone">
-            <div class="sequence-area">
-                <h3>Secuencia de Comandos</h3>
-                <div id="sequenceList" class="sequence-list"></div>
-                <div class="sequence-controls">
-                    <button id="btnDelete" class="btn btn-danger">Borrar Último</button>
-                    <button id="btnExecute" class="btn btn-success">Ejecutar Programa</button>
-                </div>
-            </div>
-
-            <div class="commands-panel">
-                <h3>Comandos</h3>
-                <div class="commands-grid">
-                    <div class="command-group">
-                        <h4>Bases</h4>
-                        <button class="cmd-btn base" data-cmd="PONER_CONO">PONER CONO 🍦</button>
-                        <button class="cmd-btn base" data-cmd="PONER_TARRINA">PONER TARRINA 🥣</button>
-                    </div>
-                    <div class="command-group">
-                        <h4>Sabores</h4>
-                        <button class="cmd-btn flavor flavor-fresa" data-cmd="SERVIR_FRESA">SERVIR FRESA 🍓</button>
-                        <button class="cmd-btn flavor flavor-vainilla" data-cmd="SERVIR_VAINILLA">SERVIR VAINILLA 🌼</button>
-                        <button class="cmd-btn flavor flavor-chocolate" data-cmd="SERVIR_CHOCOLATE">SERVIR CHOCOLATE 🍫</button>
-                        <button class="cmd-btn flavor flavor-menta" data-cmd="SERVIR_MENTA">SERVIR MENTA 🌿</button>
-                    </div>
-                    <div class="command-group">
-                        <h4>Extras</h4>
-                        <button class="cmd-btn extra" data-cmd="AÑADIR_SIROPE">AÑADIR SIROPE 🍯</button>
-                        <button class="cmd-btn extra" data-cmd="AÑADIR_NATA">AÑADIR NATA ☁️</button>
-                    </div>
-                    <div class="command-group action-group">
-                        <button class="cmd-btn action" data-cmd="ENTREGAR_PEDIDO">ENTREGAR PEDIDO 🚀</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div id="startModal" class="modal active">
-        <div class="modal-content">
-            <h1>H3L4D0S</h1>
-            <h2>Modo Contrarreloj</h2>
-            <p>¡Bit y Bot necesitan tu ayuda! Programa la secuencia correcta para preparar tantos helados como puedas en 2 minutos.</p>
-            <button id="btnStart" class="btn btn-primary pulse">Empezar Partida</button>
+    
+    <div class="menu-dashboard" style="padding: 40px; max-width: 1000px; margin: 0 auto; text-align: center;">
+      <h2 style="font-family: 'Fredoka One', cursive; color: var(--accent-cyan); margin-bottom: 40px; font-size: 2rem;">¿Qué quieres hacer?</h2>
+      <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+        
+        <div class="menu-card" id="btn-nav-game">
+          <div style="font-size: 3rem; margin-bottom: 15px;">🍦</div>
+          <h3 style="color: var(--text-primary); font-family: 'Fredoka One', cursive;">Empezar a Jugar</h3>
+          <p style="color: var(--text-dim);">Sirve helados y consigue puntos.</p>
         </div>
-    </div>
-
-    <div id="endModal" class="modal">
-        <div class="modal-content">
-            <h1>¡Tiempo Agotado!</h1>
-            <p class="final-score">Has servido <span id="finalScoreDisplay">0</span> helados</p>
-            <button id="btnRestart" class="btn btn-primary pulse">Jugar de Nuevo</button>
+        
+        <div class="menu-card" id="btn-nav-classes">
+          <div style="font-size: 3rem; margin-bottom: 15px;">👥</div>
+          <h3 style="color: var(--text-primary); font-family: 'Fredoka One', cursive;">Mis Clases</h3>
+          <p style="color: var(--text-dim);" id="desc-nav-classes">Únete a una clase.</p>
         </div>
-    </div>
+      </div>
 
-    <script src="app.js"></script>
+      <!-- Registro de Partidas -->
+      <div style="margin-top: 50px; text-align: left; background: white; padding: 25px; border-radius: 20px; border: 3px solid white; box-shadow: 0 10px 20px rgba(255, 154, 158, 0.1);">
+        <h3 style="color: var(--accent-cyan); font-family: 'Fredoka One', cursive; border-bottom: 2px solid rgba(255,154,158,0.2); padding-bottom: 10px; margin-bottom: 20px;">📜 Registro de mis partidas</h3>
+        <div id="games-history-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto;">
+          <p style="color: var(--text-dim);">Cargando historial...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ AUTH OVERLAY ═══════ -->
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card">
+      <h2 class="auth-title">🍦 Bienvenido a H3L4D0S</h2>
+      <p class="auth-sub">Selecciona tu perfil para identificarte con Google.</p>
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+        <button id="btn-login" class="btn btn-execute">Entrar como Alumno</button>
+        <button id="btn-login-teacher" class="btn" style="background: white; border: 2px solid var(--accent-cyan); color: var(--accent-cyan); padding: 14px; border-radius: 10px; font-weight: bold;">Soy Docente</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3L4D0S - Modo Contrarreloj</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <meta property="og:title" content="H3L4D0S - Juego de Programación">
+    <meta property="og:description" content="¡Sirve helados a contrarreloj y aprende programación!">
+    <meta property="og:image" content="assets/logo.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Topbar de Navegación Global -->
+    <header class="topbar" style="position:relative; z-index:100;">
+      <div class="topbar-brand">
+        <a href="index.html" style="text-decoration:none; color:inherit; display:flex; align-items:center;">
+          <span class="brand-moon" style="font-family: 'Fredoka One', cursive;">H3L4D0S</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-sub">Partida Libre</span>
+        </a>
+      </div>
+      <div class="topbar-user">
+        <div class="user-profile" id="menu-profile">
+          <img id="user-avatar" class="user-avatar" src="" alt="Avatar">
+          <span id="user-name" class="user-name"></span>
+          <a href="index.html" class="btn-logout" style="text-decoration:none; display:inline-block;">Volver al Menú</a>
+        </div>
+      </div>
+    </header>
+
+    <div id="game-container">
+        <!-- Header: Timer and Score -->
+        <header class="game-header" style="background:transparent; box-shadow:none; border-bottom:none; padding-bottom:0;">
+            <div class="rules-hint">Completar: +10 pts, +3s | Fallo: -5 pts, -3s</div>
+            <div class="timer" id="time">60</div>
+            <div class="score">Puntos: <span id="score">0</span></div>
+        </header>
+
+        <main>
+            <!-- Panel Izquierdo: Carta de Código -->
+            <section id="code-panel">
+                <div class="code-card" id="current-card">
+                    <div class="card-bg-stripes"></div>
+                    <div class="card-content">
+                        <!-- Generado dinámicamente -->
+                        <div class="loop-block">
+                            <div class="loop-header">
+                                <span class="loop-icon">🔄</span>
+                                <span>A</span>
+                            </div>
+                            <div class="loop-values" id="card-values">
+                                <!-- Ej: <div class="val val-6">6</div> -->
+                            </div>
+                        </div>
+                        <div class="operations-block" id="card-operations">
+                            <!-- Ej: <div class="op-block">A</div> -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Cono y Controles -->
+            <section id="icecream-panel">
+                <div id="icecream-builder">
+                    <div id="stack">
+                        <!-- Las bolas se apilarán aquí de abajo hacia arriba -->
+                    </div>
+                    <div id="cone" class="cone"></div>
+                </div>
+
+                <!-- Botones de Sabores -->
+                <div class="controls-grid" id="flavor-controls">
+                    <button class="flavor-btn" data-flavor="1" style="--btn-color: var(--c-choc); color: white;">
+                        <span class="btn-num">1</span> Chocolate
+                    </button>
+                    <button class="flavor-btn" data-flavor="2" style="--btn-color: var(--c-fresa); color: var(--text-primary);">
+                        <span class="btn-num">2</span> Fresa
+                    </button>
+                    <button class="flavor-btn" data-flavor="3" style="--btn-color: var(--c-naranja); color: var(--text-primary);">
+                        <span class="btn-num">3</span> Naranja
+                    </button>
+                    <button class="flavor-btn" data-flavor="4" style="--btn-color: var(--c-vaini); color: var(--text-primary);">
+                        <span class="btn-num">4</span> Vainilla
+                    </button>
+                    <button class="flavor-btn" data-flavor="5" style="--btn-color: var(--c-menta); color: var(--text-primary);">
+                        <span class="btn-num">5</span> Menta
+                    </button>
+                    <button class="flavor-btn" data-flavor="6" style="--btn-color: var(--c-strac); color: var(--text-primary);">
+                        <span class="btn-num">6</span> Straccia
+                    </button>
+                </div>
+                
+                <div class="action-controls">
+                    <button id="clear-btn" class="secondary-btn">LIMPIAR</button>
+                    <button id="verify-btn" class="primary-btn">VERIFICAR</button>
+                </div>
+                <div id="mistakes-counter" class="mistakes-label">Fallos: 0/3</div>
+            </section>
+        </main>
+        
+        <!-- Pantallas de Superposición -->
+        <div id="start-screen" class="overlay">
+            <h1>H3L4D0S</h1>
+            <p>Lee el código, construye el helado.</p>
+            <div class="rules-box">
+                <strong>Reglas de puntuación y tiempo:</strong>
+                <ul>
+                    <li>✅ <b>+10 puntos</b> por cada bola, y <b>+3 segundos</b> extra al completar.</li>
+                    <li>❌ <b>-5 puntos</b> y <b>-3 segundos</b> por cada fallo al verificar.</li>
+                    <li>💡 Al 3º fallo se muestra la solución y avanzas.</li>
+                </ul>
+            </div>
+            <button id="start-btn" class="action-btn">EMPEZAR</button>
+        </div>
+        
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>¡TIEMPO!</h1>
+            <p>Puntuación Final: <span id="final-score">0</span></p>
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button id="restart-btn" class="action-btn">JUGAR OTRA VEZ</button>
+                <button id="menu-btn" class="secondary-btn" style="padding: 10px 20px; font-size: 1.2rem;">MENÚ</button>
+            </div>
+        </div>
+        
+        <div id="solution-screen" class="overlay hidden">
+            <h1 style="color: #ff9800">¡Demasiados fallos!</h1>
+            <p>Esta era la solución correcta:</p>
+            <div id="solution-stack" class="solution-preview">
+                <!-- Solución generada aquí -->
+            </div>
+            <button id="next-level-btn" class="action-btn">CONTINUAR</button>
+        </div>
+    </div>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
