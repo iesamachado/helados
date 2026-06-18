@@ -10,7 +10,7 @@ let currentLevelIndex = 0;
 let targetStack = [];
 let playerStack = [];
 let score = 0;
-let timeLeft = 60;
+let timeLeft = 90;
 let timerInterval = null;
 let isPlaying = false;
 let mistakes = 0;
@@ -39,7 +39,7 @@ const nextLevelBtn = document.getElementById('next-level-btn');
 
 function startGame() {
     score = 0;
-    timeLeft = 60;
+    timeLeft = 90;
     currentLevelIndex = 0;
     isPlaying = true;
     

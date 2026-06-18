@@ -130,8 +130,8 @@ export async function createClassroomAssignment(courseId, classDocId, title, tar
   rubric += `• Nota inferior a 5: Menos de ${Math.ceil(targetPoints * 0.5)} puntos\n`;
 
   const courseworkBody = {
-    title: `MOON Challenge: ${title}`,
-    description: `🚀 ¡Nuevo Reto MOON!\n\n` +
+    title: `H3L4D0S: ${title}`,
+    description: `🍦 ¡Nuevo Reto H3L4D0S!\n\n` +
         `Tu puntuación final dependerá de tu Récord Máximo en el juego.\n\n` +
         `${rubric}\n` +
         `👉 Entra aquí para jugar y registrar tu récord: ${siteUrl}`,

@@ -96,6 +96,19 @@
     </div>
   </div>
 
+  <!-- Student History Modal Overlay -->
+  <div id="student-history-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+    <div style="background: white; border: 3px solid var(--accent-cyan); border-radius: 20px; padding: 30px; width: 90%; max-width: 500px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(255,154,158,0.3);">
+      <h3 id="student-history-name" style="margin-top: 0; color: var(--accent-cyan); font-family: 'Fredoka One', cursive;">Historial</h3>
+      <div id="student-history-list" style="overflow-y: auto; flex: 1; margin-bottom: 20px;">
+        <!-- List of games will be injected here -->
+      </div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button onclick="document.getElementById('student-history-overlay').style.display='none'" class="btn btn-outline" style="padding: 8px 24px;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="js/classes.js"></script>
 </body>
 </html>

@@ -24,6 +24,48 @@ setupAuthListener((user, isTeacher) => {
   }
 });
 
+window.openStudentHistory = async (uid, name) => {
+  if (!isUserTeacher) return;
+  const historyList = document.getElementById("student-history-list");
+  document.getElementById("student-history-name").textContent = `Historial de ${name}`;
+  historyList.innerHTML = `<p style="text-align:center; color:var(--text-dim);">Cargando...</p>`;
+  document.getElementById("student-history-overlay").style.display = "flex";
+  
+  try {
+    const gamesSnap = await getDocs(query(collection(db, "users", uid, "games")));
+    const games = [];
+    gamesSnap.forEach(doc => {
+      games.push(doc.data());
+    });
+    
+    // Sort by timestamp descending
+    games.sort((a, b) => {
+      const ta = a.timestamp ? a.timestamp.toMillis() : 0;
+      const tb = b.timestamp ? b.timestamp.toMillis() : 0;
+      return tb - ta;
+    });
+    
+    if (games.length === 0) {
+      historyList.innerHTML = `<p style="text-align:center; color:var(--text-dim);">No hay partidas registradas.</p>`;
+    } else {
+      let h = "";
+      games.forEach(g => {
+        const date = g.timestamp ? new Date(g.timestamp.toMillis()).toLocaleString() : "Fecha desconocida";
+        h += `
+          <div style="display:flex; justify-content:space-between; padding: 12px; border-bottom: 1px solid #eee;">
+            <span style="color:var(--text-dim);">${date}</span>
+            <span style="font-weight:bold; color:var(--accent-cyan); font-size: 1.1rem;">${g.score} pts</span>
+          </div>
+        `;
+      });
+      historyList.innerHTML = h;
+    }
+  } catch (error) {
+    historyList.innerHTML = `<p style="text-align:center; color:red;">Error al cargar el historial.</p>`;
+    console.error(error);
+  }
+};
+
 // ════════════════════════════════════════════
 // POPUPS PERSONALIZADOS
 // ════════════════════════════════════════════
@@ -431,10 +473,10 @@ async function loadClassStudents(classId, classData) {
     // 2º Puesto
     if (top3.length > 1) {
       html += `
-        <div class="podium-step step-2">
+        <div class="podium-step step-2" style="cursor: ${isUserTeacher ? 'pointer' : 'default'};" ${isUserTeacher ? `onclick="openStudentHistory('${top3[1].uid}', '${top3[1].name}')"` : ''}>
           <div class="podium-medal">🥈</div>
           <div class="podium-name" title="${top3[1].name}">${top3[1].name}</div>
-          <div class="podium-score">${top3[1].score} pts</div>
+          <div class="podium-score">Máx: ${top3[1].score} pts</div>
           <div class="podium-bar bar-silver">2</div>
         </div>
       `;
@@ -444,10 +486,10 @@ async function loadClassStudents(classId, classData) {
 
     // 1º Puesto
     html += `
-      <div class="podium-step step-1">
+      <div class="podium-step step-1" style="cursor: ${isUserTeacher ? 'pointer' : 'default'};" ${isUserTeacher ? `onclick="openStudentHistory('${top3[0].uid}', '${top3[0].name}')"` : ''}>
         <div class="podium-medal">🥇</div>
         <div class="podium-name" title="${top3[0].name}">${top3[0].name}</div>
-        <div class="podium-score">${top3[0].score} pts</div>
+        <div class="podium-score">Máx: ${top3[0].score} pts</div>
         <div class="podium-bar bar-gold">1</div>
       </div>
     `;
@@ -455,10 +497,10 @@ async function loadClassStudents(classId, classData) {
     // 3º Puesto
     if (top3.length > 2) {
       html += `
-        <div class="podium-step step-3">
+        <div class="podium-step step-3" style="cursor: ${isUserTeacher ? 'pointer' : 'default'};" ${isUserTeacher ? `onclick="openStudentHistory('${top3[2].uid}', '${top3[2].name}')"` : ''}>
           <div class="podium-medal">🥉</div>
           <div class="podium-name" title="${top3[2].name}">${top3[2].name}</div>
-          <div class="podium-score">${top3[2].score} pts</div>
+          <div class="podium-score">Máx: ${top3[2].score} pts</div>
           <div class="podium-bar bar-bronze">3</div>
         </div>
       `;
@@ -476,12 +518,12 @@ async function loadClassStudents(classId, classData) {
     for (let i = 0; i < restOfStudents.length; i++) {
       const st = restOfStudents[i];
       html += `
-        <div class="student-row">
+        <div class="student-row" style="cursor: pointer;" onclick="openStudentHistory('${st.uid}', '${st.name}')">
           <div>
             <span class="student-name" style="display:block;">#${i + 4} ${st.name}</span>
             <span style="font-size: 0.8rem; color: var(--text-dim);">${st.played} partidas jugadas</span>
           </div>
-          <span class="student-score">${st.score} pts</span>
+          <span class="student-score">Máx: ${st.score} pts</span>
         </div>
       `;
     }
